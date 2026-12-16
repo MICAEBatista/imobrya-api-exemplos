@@ -1,0 +1,54 @@
+# IMOBRYA IA — exemplos de integração da API
+
+Exemplos prontos para integrar as APIs da **IMOBRYA IA** ao seu CRM, ERP ou sistema imobiliário, em **cURL**, **JavaScript (Node.js 18+)** e **Python 3**.
+
+- Site: https://imobryaia.online
+- Teste sem programar: https://imobryaia.online/testar
+- Status da API: https://imobryaia.online/status
+- Criar conta gratuita e gerar a chave: https://imobryaia.online/painel
+
+## Antes de começar
+
+1. Crie a conta e gere uma **chave de API** no painel.
+2. Guarde a chave numa variável de ambiente (nunca no código, no navegador ou no aplicativo):
+
+```bash
+export IMOBRYA_API_KEY="SUA_CHAVE"
+```
+
+3. Todas as chamadas usam a base `https://imobryaia.online/v1` e o cabeçalho `Authorization: Bearer SUA_CHAVE`.
+
+> A chave dá acesso ao saldo da sua conta. Use-a só no seu servidor. Se ela vazar, revogue no painel e crie outra.
+
+## APIs e exemplos
+
+| API | Endpoint | cURL | JavaScript | Python |
+|---|---|---|---|---|
+| Análise de contrato | `POST /contratos/analisar` | [curl](curl/analisar.sh) | [js](javascript/analisar.mjs) | [py](python/analisar.py) |
+| Comparador de versões | `POST /contratos/comparar` | [curl](curl/comparar.sh) | [js](javascript/comparar.mjs) | [py](python/comparar.py) |
+| Monitor de carteira (vencimentos e reajustes) | `POST /contratos/monitor-carteira` | [curl](curl/monitor-carteira.sh) | [js](javascript/monitor-carteira.mjs) | [py](python/monitor_carteira.py) |
+| Anúncio de imóvel | `POST /imoveis/anuncio` | [curl](curl/anuncio.sh) | [js](javascript/anuncio.mjs) | [py](python/anuncio.py) |
+| Inteligência de carteira (guardar leads, match, reativação e fila do dia) | `POST /carteira/...` | [curl](curl/carteira.sh) | [js](javascript/carteira.mjs) | [py](python/carteira.py) |
+| Saldo e controle de gastos | `GET /saldo` | [curl](curl/saldo.sh) | — | — |
+
+Preços atualizados: https://imobryaia.online/#precos
+
+## Boas práticas
+
+- **Tempo limite (timeout):** a análise de contrato leva de 1 a 3 minutos. Use um timeout de pelo menos 6 minutos. As demais APIs respondem em segundos. Veja os tempos em https://imobryaia.online/status
+- **Erros:**
+  - `402`: saldo insuficiente; nada é cobrado.
+  - `429`: limite de chamadas ou de gasto atingido.
+  - `400` ou `413`: dados inválidos ou grandes demais; nada é cobrado.
+  - `503`: erro do nosso sistema; o valor volta integralmente ao saldo.
+- **Saldo baixo:** as respostas trazem `"saldo_baixo": true` quando o saldo fica abaixo do aviso configurado no painel.
+- **Privacidade (LGPD):** envie só o necessário. Na carteira de leads, não envie telefone, e-mail ou documentos dos leads.
+- **Resultados:** a análise é um apoio à revisão e não substitui o parecer de um advogado.
+
+## Suporte
+
+Dúvidas técnicas ou de integração: imobryaimobryaia@gmail.com
+
+## Licença
+
+Os exemplos deste repositório são livres para uso (licença MIT). O uso da API segue os [Termos de Uso](https://imobryaia.online/termos).
