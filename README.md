@@ -2,10 +2,10 @@
 
 Exemplos prontos para integrar as APIs da **IMOBRYA IA** ao seu CRM, ERP ou sistema imobiliário, em **cURL**, **JavaScript (Node.js 18+)** e **Python 3**.
 
-- Site: https://imobryaia.online
-- Teste sem programar: https://imobryaia.online/testar
-- Status da API: https://imobryaia.online/status
-- Criar conta gratuita e gerar a chave: https://imobryaia.online/painel
+- Site: https://imobryaia.com.br
+- Teste sem programar: https://imobryaia.com.br/testar
+- Status da API: https://imobryaia.com.br/status
+- Criar conta gratuita e gerar a chave: https://imobryaia.com.br/painel
 
 ## Antes de começar
 
@@ -16,7 +16,7 @@ Exemplos prontos para integrar as APIs da **IMOBRYA IA** ao seu CRM, ERP ou sist
 export IMOBRYA_API_KEY="SUA_CHAVE"
 ```
 
-3. Todas as chamadas usam a base `https://imobryaia.online/v1` e o cabeçalho `Authorization: Bearer SUA_CHAVE`.
+3. Todas as chamadas usam a base `https://imobryaia.com.br/v1` e o cabeçalho `Authorization: Bearer SUA_CHAVE`.
 
 > A chave dá acesso ao saldo da sua conta. Use-a só no seu servidor. Se ela vazar, revogue no painel e crie outra.
 
@@ -31,11 +31,11 @@ export IMOBRYA_API_KEY="SUA_CHAVE"
 | Inteligência de carteira (guardar leads, match, reativação e fila do dia) | `POST /carteira/...` | [curl](curl/carteira.sh) | [js](javascript/carteira.mjs) | [py](python/carteira.py) |
 | Saldo e controle de gastos | `GET /saldo` | [curl](curl/saldo.sh) | — | — |
 
-Preços atualizados: https://imobryaia.online/#precos
+Preços atualizados: https://imobryaia.com.br/#precos
 
 ## Boas práticas
 
-- **Tempo limite (timeout):** a análise de contrato leva de 1 a 3 minutos. Use um timeout de pelo menos 6 minutos. As demais APIs respondem em segundos. Veja os tempos em https://imobryaia.online/status
+- **Tempo limite (timeout):** a análise de contrato leva de 1 a 3 minutos. Use um timeout de pelo menos 6 minutos. As demais APIs respondem em segundos. Veja os tempos em https://imobryaia.com.br/status
 - **Erros:**
   - `402`: saldo insuficiente; nada é cobrado.
   - `429`: limite de chamadas ou de gasto atingido.
@@ -51,4 +51,4 @@ Dúvidas técnicas ou de integração: imobryaimobryaia@gmail.com
 
 ## Licença
 
-Os exemplos deste repositório são livres para uso (licença MIT). O uso da API segue os [Termos de Uso](https://imobryaia.online/termos).
+Os exemplos deste repositório são livres para uso (licença MIT). O uso da API segue os [Termos de Uso](https://imobryaia.com.br/termos).

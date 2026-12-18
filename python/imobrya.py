@@ -1,7 +1,7 @@
 """Cliente mínimo da API IMOBRYA IA (Python 3, só biblioteca padrão)."""
 import json, os, urllib.request, urllib.error
 
-BASE = "https://imobryaia.online/v1"
+BASE = "https://imobryaia.com.br/v1"
 CHAVE = os.environ.get("IMOBRYA_API_KEY") or exit("Defina a variável de ambiente IMOBRYA_API_KEY")
 
 def imobrya(caminho, corpo=None, timeout=400):

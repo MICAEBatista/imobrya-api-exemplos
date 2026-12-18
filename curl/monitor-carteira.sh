@@ -1,6 +1,6 @@
 #!/bin/bash
 # Vencimentos e reajustes de uma carteira de contratos de locação.
-curl -sS https://imobryaia.online/v1/contratos/monitor-carteira \
+curl -sS https://imobryaia.com.br/v1/contratos/monitor-carteira \
   -H "Authorization: Bearer $IMOBRYA_API_KEY" -H "Content-Type: application/json" -d '{
   "data_referencia": "2026-12-16",
   "indices_acumulados": { "IPCA": 0.0442, "IGPM": 0.0485 },

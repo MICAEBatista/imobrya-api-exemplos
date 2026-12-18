@@ -1,5 +1,5 @@
 // Cliente mínimo da API IMOBRYA IA (Node.js 18+, sem dependências).
-const BASE = 'https://imobryaia.online/v1';
+const BASE = 'https://imobryaia.com.br/v1';
 const CHAVE = process.env.IMOBRYA_API_KEY;
 if (!CHAVE) throw new Error('Defina a variável de ambiente IMOBRYA_API_KEY');
 

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Inteligência de carteira: guarde os leads uma vez (grátis) e rode quando quiser.
 H=(-H "Authorization: Bearer $IMOBRYA_API_KEY" -H "Content-Type: application/json")
-BASE=https://imobryaia.online/v1/carteira
+BASE=https://imobryaia.com.br/v1/carteira
 
 # 1) Guardar/atualizar leads (envie só os campos que mudaram; o resto é mantido). Não envie telefone/e-mail.
 curl -sS "${H[@]}" $BASE/leads -d '{"carteira": "imobiliaria-silva", "leads": [

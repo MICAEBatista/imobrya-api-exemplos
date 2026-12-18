@@ -1,6 +1,6 @@
 #!/bin/bash
 # Anúncio completo a partir da ficha do imóvel. Obrigatórios: finalidade, tipo e cidade.
-curl -sS --max-time 120 https://imobryaia.online/v1/imoveis/anuncio \
+curl -sS --max-time 120 https://imobryaia.com.br/v1/imoveis/anuncio \
   -H "Authorization: Bearer $IMOBRYA_API_KEY" -H "Content-Type: application/json" -d '{
   "imovel": {
     "finalidade": "venda", "tipo": "Apartamento", "bairro": "Setor Bueno", "cidade": "Goiânia", "uf": "GO",
