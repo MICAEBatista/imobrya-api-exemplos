@@ -43,7 +43,8 @@ Preços atualizados: https://imobryaia.com.br/#precos
   - `503`: erro do nosso sistema; o valor volta integralmente ao saldo.
 - **Limites:** por chave, por minuto, 60 chamadas de análise, comparador e anúncio e 300 das demais; até 10 chamadas em processamento ao mesmo tempo por conta. Ao receber `429`, espere os segundos indicados no cabeçalho `Retry-After` e tente de novo.
 - **Saldo baixo:** as respostas trazem `"saldo_baixo": true` quando o saldo fica abaixo do aviso configurado no painel.
-- **Privacidade (LGPD):** envie só o necessário. Na carteira de leads, não envie telefone, e-mail ou documentos dos leads.
+- **Avaliação (opcional, grátis):** envie `POST /feedback` com `{"id": "ID_DA_RESPOSTA", "nota": 1 a 5}` para ajudar a melhorar a qualidade.
+- **Privacidade (LGPD):** envie só o necessário. Na carteira de leads, não envie telefone, e-mail ou documentos dos leads. Uma cópia anonimizada pode ser usada para melhorar a IA; a coleta pode ser desligada no painel.
 - **Resultados:** a análise é um apoio à revisão e não substitui o parecer de um advogado.
 
 ## Suporte
