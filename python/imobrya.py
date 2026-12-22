@@ -14,4 +14,6 @@ def imobrya(caminho, corpo=None, timeout=400):
     except urllib.error.HTTPError as e:
         dados = json.loads(e.read().decode().strip() or "{}")
         raise RuntimeError(f"{e.code}: {dados.get('erro', {}).get('mensagem', 'erro')}") from None
+    if "erro" in dados:   # chamadas longas: o erro pode vir no corpo com status 200 (valor já devolvido ao saldo)
+        raise RuntimeError(f"{dados['erro'].get('codigo', 'erro')}: {dados['erro'].get('mensagem', 'erro')}")
     return dados
