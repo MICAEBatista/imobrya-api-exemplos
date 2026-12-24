@@ -42,6 +42,7 @@ Preços atualizados: https://imobryaia.com.br/#precos
   - `400` ou `413`: dados inválidos ou grandes demais; nada é cobrado.
   - `503`: erro do nosso sistema; o valor volta integralmente ao saldo.
   - **Confira sempre o campo `"erro"` no corpo, mesmo com status `200`.** Chamadas longas (análise de contrato, anúncio) começam a responder após 15 s para a conexão não cair; se a IA falhar depois disso, o status já saiu como `200` e a resposta vem como `{"erro": {"codigo": "erro_do_sistema", ...}}`, com o valor devolvido ao saldo. Os clientes de exemplo (`python/imobrya.py`, `javascript/imobrya.mjs`) já fazem essa conferência.
+- **Sem cobrança duplicada:** envie o cabeçalho `Idempotency-Key` (ex.: o ID do pedido no seu sistema). Reenviar a mesma chamada em até 24 h devolve a mesma resposta, sem nova cobrança (cabeçalho `Idempotency-Replayed: true`). Se a primeira ainda estiver processando, o reenvio recebe `409`.
 - **Limites:** por chave, por minuto, 60 chamadas de análise, comparador e anúncio e 300 das demais; até 10 chamadas em processamento ao mesmo tempo por conta. Ao receber `429`, espere os segundos indicados no cabeçalho `Retry-After` e tente de novo.
 - **Saldo baixo:** as respostas trazem `"saldo_baixo": true` quando o saldo fica abaixo do aviso configurado no painel.
 - **Avaliação (opcional, grátis):** envie `POST /feedback` com `{"id": "ID_DA_RESPOSTA", "nota": 1 a 5}` para ajudar a melhorar a qualidade.
