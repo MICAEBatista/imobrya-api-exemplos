@@ -39,6 +39,7 @@ Preços atualizados: https://imobryaia.com.br/#precos
 - **Erros:**
   - `402`: saldo insuficiente; nada é cobrado.
   - `429`: limite de chamadas ou de gasto atingido.
+  - `403`: conta bloqueada ou cadastro da empresa incompleto (`cadastro_incompleto`): complete os dados no painel. Nada é cobrado.
   - `400` ou `413`: dados inválidos ou grandes demais; nada é cobrado.
   - `503`: erro do nosso sistema; o valor volta integralmente ao saldo.
   - **Confira sempre o campo `"erro"` no corpo, mesmo com status `200`.** Chamadas longas (análise de contrato, anúncio) começam a responder após 15 s para a conexão não cair; se a IA falhar depois disso, o status já saiu como `200` e a resposta vem como `{"erro": {"codigo": "erro_do_sistema", ...}}`, com o valor devolvido ao saldo. Os clientes de exemplo (`python/imobrya.py`, `javascript/imobrya.mjs`) já fazem essa conferência.
